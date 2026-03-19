@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Quiz Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('quiz')">Quiz</button>
+    <button onclick="showPage('about')">About</button>
+    <button onclick="showPage('leaderboard')">Leaderboard</button>
+    <button onclick="showPage('contact')">Contact</button>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <h3 id="greeting" style="margin-top:10px; color:#007bff;"></h3>
+
+  
+  <section id="home" class="page">
+    <h1>Welcome to the Online Quiz App</h1>
+    <p>Test your knowledge and see your score on the leaderboard!</p>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </section>
+
+
+  <section id="quiz" class="page" style="display:none;">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <div id="timer"></div>
+    <div id="feedback" style="font-weight:bold; margin:10px;"></div>
+    <button onclick="nextQuestion()">Next</button>
+  </section>
+
+  
+  <section id="result" class="page" style="display:none;">
+    <h2>Quiz Completed!</h2>
+    <p id="score"></p>
+    <button onclick="saveScore()">Save Score</button>
+    <button onclick="restartQuiz()">Play Again</button>
+  </section>
+
+  
+  <section id="about" class="page" style="display:none;">
+    <h2>About</h2>
+    <p>This Online Quiz Application helps users test their knowledge
+       in different subjects in a fun and simple way.</p>
+  </section>
+
+
+  <section id="leaderboard" class="page" style="display:none;">
+    <h2>Leaderboard</h2>
+    <ul id="leaderboardList"></ul>
+  </section>
+
+  
+  <section id="contact" class="page" style="display:none;">
+    <h2>Contact</h2>
+    <p>Have feedback or questions?</p>
+    <p>Email: support@quizapp.com</p>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    
+    const username = localStorage.getItem("username");
+    if (!username) {
+      
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("greeting").textContent = "👋 Hello, " + username + "!";
+    }
+
+    
+    function logout() {
+      localStorage.removeItem("username");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
